@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Digit sum extends to zero in Lean, while positive witnesses and their squares stay in the original domain.",
+      "clause": "decimal-digit-sum",
+      "conclusion": "Each occurrence of the source digit sum is represented by the same natural-number digitSum function.",
+      "definitions": "Nat.digits with base ten produces decimal digits, whose list sum is exactly the source digit sum. Digit order does not affect the sum.",
+      "dependencies": "The local definition uses the standard Mathlib natural-number digit function and list summation.",
+      "hypotheses": "The witness predicate requires strict positivity of the argument. The square of a positive candidate is positive as well.",
+      "nonvacuity": "The digit sum is a total function on natural numbers, and positive witnesses always have a positive digit sum.",
+      "quantifiers": "The definition applies to every positive natural-number candidate and to its square.",
+      "scope_and_credit": "This is the definition of decimal digit sum used in the original OEIS A389000 entry and Corneth comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded by the strict positivity condition. The original program searches from one and OFFSET starts at one.",
+      "clause": "least-positive-simultaneous-witness",
+      "conclusion": "The resulting witness set is exactly the collection searched to define the OEIS sequence at a positive index.",
+      "definitions": "The set comprehension specifies positivity and both divisibilities. The later IsLeast predicates identify its least elements.",
+      "dependencies": "Natural-number divisibility and the usual natural-number order supply the interpretation of membership and minimality.",
+      "hypotheses": "The same index divides both the decimal digit sum of the candidate and the decimal digit sum of its square.",
+      "nonvacuity": "The explicit positive witness of ten to the power of the index minus one guarantees that the set has a member.",
+      "quantifiers": "For each positive index, all natural-number candidates are tested by the stated simultaneous conditions.",
+      "scope_and_credit": "The sequence definition is credited to Arjun Maneesh Agarwal in the AUTHOR field dated September twenty-second, twenty twenty-five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For index one the construction gives nine and its square eighty-one, with zero repeated nines and zeros in the square.",
+      "clause": "nonempty-witness-sets",
+      "conclusion": "The natural witness set is nonempty at every positive index and has a unique least member by well-ordering, so the negative sentinel is unreachable.",
+      "definitions": "IsLeast requires membership and a lower bound for every set member, thereby identifying the unique least positive witness.",
+      "dependencies": "This correspondence uses elementary decimal arithmetic and well-ordering of the natural numbers. The target explicitly requires the least elements.",
+      "hypotheses": "The positive-index restriction makes the stated explicit digit construction valid, including the one-digit case.",
+      "nonvacuity": "A string of as many nines as the index gives digit sum nine times the index. Its square has the same sum by the stated decimal expansion, so both divisibilities hold.",
+      "quantifiers": "Both least witnesses are required for every pair of positive indices satisfying the remainder equality.",
+      "scope_and_credit": "The frozen manuscript gives the elementary existence argument to preserve the original OEIS sentinel convention in a natural-number target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive multiples of nine are included as residue zero. Index one, equal indices and either ordering of a pair are included.",
+      "clause": "all-positive-congruent-indices",
+      "conclusion": "The following least-element and cross-product assertion must hold for every pair meeting those three conditions.",
+      "definitions": "Equality of natural-number remainders upon division by nine expresses exactly congruence modulo nine.",
+      "dependencies": "Only the standard remainder function on natural numbers and ordinary universal quantification are used for this restriction.",
+      "hypotheses": "The three implications impose positivity of both indices and equality of their residues modulo nine.",
+      "nonvacuity": "Each residue class has positive representatives and infinitely many positive indices spaced by nine.",
+      "quantifiers": "Both indices are universally quantified over natural numbers, with every positive congruent pair included.",
+      "scope_and_credit": "Corneth asked whether the ratio depends only on the residue of the index modulo nine in the September twenty-fifth comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no division by zero, and the formulation covers all nine residue classes including the multiples of nine.",
+      "clause": "equality-of-ratios",
+      "conclusion": "Multiplying the displayed ratio equality by the positive product of the indices yields exactly digitSum u times n equals digitSum v times m, with the converse by cancellation.",
+      "definitions": "Uniqueness of the least elements identifies u with the sequence value at m and v with the sequence value at n.",
+      "dependencies": "The natural-number product equality is equivalent to rational ratio equality under positive denominators. No external conjecture is assumed.",
+      "hypotheses": "Both denominators are positive. The least-element predicates also ensure positivity and both divisibilities of the witnesses.",
+      "nonvacuity": "The unique least witnesses exist by the explicit construction and well-ordering, leaving a substantive assertion about their digit-sum ratios.",
+      "quantifiers": "The two least witnesses exist for each positive congruent pair, and their associated cross-products must agree.",
+      "scope_and_credit": "This is the affirmative proposition underlying the independently posed Corneth question. The observation for the first forty-three terms establishes the motivation only.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b09248e0082c3899d340cd17b1595a3b657b3be1f2af3c27803c37310629cd4",
+  "repository": "lean4human/L4H-20261211-045328-DD5D-CornethLeastWitnessDigitSumRatiosModuloNine",
+  "reviewer_operation": "site-review-Y1emDluvmN_aXys2Fo87Iyioru40-kFv0zp1jWO9Ie0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independent check follows OEIS A389000 from its sequence definition, offset and positive search program to the complete Corneth comment dated September twenty-fifth, twenty twenty-five. The target captures its full question over all positive congruent index pairs. The least witness and both decimal divisibility conditions occur explicitly, and the manuscript proves that the negative sentinel is unreachable at positive indices. Positive denominators justify the exact cross-product equality. The finite observation in the source is recorded in both languages. The separate Wu conjecture concerns a closed formula in one residue class, so its fixed proof only contributes partial evidence for the present question. The original proposer and the sequence author are separately credited in the saved publication.",
+  "source_digest": "382af24a5be5ba169e6b26508f08eb25f3d0fe21d80d74b33d48f5cd6f7a22ee",
+  "target_id": "proposition"
+}

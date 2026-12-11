@@ -24,6 +24,30 @@
           "value": "这个问题询问，在模九的每个剩余类中，最小正见证的十进制数位和与下标之比是否恒定。"
         }
       },
+      "review": {
+        "boundary_cases": "The offset and positive search exclude index zero and candidate zero. The construction also covers index one, and the remainder-zero class includes positive multiples of nine. Equal indices and both orderings of congruent pairs are included.",
+        "correspondence": {
+          "conclusion": "For every such pair the least witnesses are required to have equal digit-sum ratios, expressed by multiplying across the positive denominators.",
+          "correspondence": "The manuscript and target use the exact same decimal digit-sum definition and least positive simultaneous witness conditions. Nonemptiness follows from the explicit decimal construction, so the sentinel convention never changes the positive-index question. The product equality is equivalent to the ratio equality.",
+          "definitions": "The decimal digit sum, positive simultaneous divisibility witness, and least positive witness reproduce the sequence definition, positive search program, and offset in OEIS A389000.",
+          "hypotheses": "The two indices must be positive natural numbers with equal remainders modulo nine. Both digit sums of each witness, including the sum of the square, must be divisible by its own index.",
+          "reviewer": "site-review-Y1emDluvmN_aXys2Fo87Iyioru40-kFv0zp1jWO9Ie0",
+          "scope": "All positive indices in all nine residue classes are covered. The first forty-three terms motivate the question. The separately posed Wu formula specifies the least witness in residue class five and is a different proposition.",
+          "source_statement": "The closing question in David A. Corneth’s September twenty-fifth comment asks whether the least-witness digit-sum ratio depends only on the index modulo nine and reports the observation for the first forty-three terms."
+        },
+        "dependencies": "The target imports Mathlib and uses its standard natural numbers, decimal digits, list sum, sets, least-element predicate, divisibility and remainder. The frozen proposition has no assumed upstream solution. The fixed Wu theorem only settles one residue class of the ratio question.",
+        "domains": "Indices, witness candidates and digit sums lie in the natural numbers. Witnesses and indices are explicitly positive. The original ratios can be interpreted over the rational numbers and equality is faithfully expressed by natural-number multiplication.",
+        "evidence": {
+          "audit_sha256": "f90eb60eeea8e4c6c31443d4354dee224586de245179a3b402bc1afa127fce80",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b09248e0082c3899d340cd17b1595a3b657b3be1f2af3c27803c37310629cd4"
+        },
+        "nonvacuity": "For every positive index the number consisting of that many nines is a witness, since its digit sum and that of its square are both nine times the index. Well-ordering then gives the unique least positive witness. Each remainder class has positive representatives.",
+        "preparer": "site-publication-aa2202818120b2187b76781db49b7c5dfa7f2b79",
+        "reviewer": "site-review-Y1emDluvmN_aXys2Fo87Iyioru40-kFv0zp1jWO9Ie0",
+        "source_sha256": "382af24a5be5ba169e6b26508f08eb25f3d0fe21d80d74b33d48f5cd6f7a22ee",
+        "target_digest": "e3a3078d835e7f8ca8ea44cc1353692c0b2db7859047b22d9293430a02448711"
+      },
       "source": {
         "authors": [
           "David A. Corneth"
@@ -34,7 +58,7 @@
         "revision": "aa2202818120b2187b76781db49b7c5dfa7f2b79",
         "sha256": "382af24a5be5ba169e6b26508f08eb25f3d0fe21d80d74b33d48f5cd6f7a22ee"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e3a3078d835e7f8ca8ea44cc1353692c0b2db7859047b22d9293430a02448711"
     }
   }

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $k$, let $s(k)$ be the sum of its base-ten digits.",
+      "id": "decimal-digit-sum",
+      "lean_fragment": "let digitSum : ℕ → ℕ := fun k => (Nat.digits 10 k).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be the least positive integer $k$ such that $n\\mid s(k)$ and $n\\mid s(k^2)$.",
+      "id": "least-positive-simultaneous-witness",
+      "lean_fragment": "let witnesses : ℕ → Set ℕ := fun n =>\n    {k | 0 < k ∧ n ∣ digitSum k ∧ n ∣ digitSum (k ^ 2)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The OEIS entry sets $a(n)=-1$ if no such integer exists. For every positive $n$, $k=10^n-1$ is a witness. It consists of $n$ nines, and $k^2=(10^n-2)10^n+1$ consists of $n-1$ nines, an eight, $n-1$ zeros, and a one. Thus $s(k)=s(k^2)=9n$.",
+      "id": "nonempty-witness-sets",
+      "lean_fragment": "∃ u v : ℕ,\n      IsLeast (witnesses m) u ∧ IsLeast (witnesses n) v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of positive integers $m,n$ with $m\\equiv n\\pmod{9}$, does the following equality hold?",
+      "id": "all-positive-congruent-indices",
+      "lean_fragment": "∀ m n : ℕ, 0 < m → 0 < n → m % 9 = n % 9 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\frac{s(a(m))}{m}=\\frac{s(a(n))}{n}.$$",
+      "id": "equality-of-ratios",
+      "lean_fragment": "IsLeast (witnesses m) u ∧ IsLeast (witnesses n) v ∧\n      digitSum u * n = digitSum v * m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aa2202818120b2187b76781db49b7c5dfa7f2b79",
+  "reading": {
+    "en": {
+      "contribution": "The formal target describes the least positive simultaneous digit-sum divisibility witnesses and requires equality of their ratios for every pair of positive indices in the same residue class. Positive denominators permit an equivalent formulation using natural-number products, and the explicit witness given in the manuscript ensures existence at every positive index.",
+      "credit": "David A. Corneth posed the question in the Comments section of OEIS A389000 on September twenty-fifth, twenty twenty-five. Arjun Maneesh Agarwal authored the sequence entry on September twenty-second of the same year. Chai Wah Wu separately proposed a closed formula for the residue class five on October first of that year.",
+      "motivation": "Corneth observed that among the first forty-three terms of the sequence the ratio of the decimal digit sum of the least positive witness to its index depends only on the residue of the index modulo nine. The question asks whether this pattern persists for every positive index.",
+      "statement": "Does the ratio $s(a(n))/n$ depend only on the residue of $n$ modulo $9$? For every pair of positive integers $m,n$ with $m\\equiv n\\pmod{9}$, does the following equality hold?\n\n$$\\frac{s(a(m))}{m}=\\frac{s(a(n))}{n}.$$\n\nCorneth reported that the property holds among the first 43 terms.",
+      "title": "Corneth’s question on least-witness digit-sum ratios modulo nine"
+    },
+    "zh": {
+      "contribution": "形式化目标刻画同时满足两项数位和整除条件的最小正见证，并要求任意两个模九同余的正下标所对应的比值相等。由于分母为正，这可以等价地写成自然数交叉乘积相等。原稿给出的显式见证确保每个正下标均有最小正见证。",
+      "credit": "David A. Corneth 于二零二五年九月二十五日在 OEIS 数列 A389000 的评论栏提出该问题。Arjun Maneesh Agarwal 于同年九月二十二日创建数列条目。Chai Wah Wu 于同年十月一日另行提出模九余数为五时最小见证的闭式猜想。",
+      "motivation": "Corneth 观察到数列前四十三项的最小正见证的十进制数位和与下标之比，只取决于下标模九的余数，因此询问这一规律是否对所有正下标成立。",
+      "statement": "比值 $s(a(n))/n$ 是否只取决于 $n$ 模 $9$ 的余数？对任意满足 $m\\equiv n\\pmod{9}$ 的正整数 $m,n$，下式是否成立？\n\n$$\\frac{s(a(m))}{m}=\\frac{s(a(n))}{n}.$$\n\nCorneth 报告说，数列前 43 项满足这一性质。",
+      "title": "Corneth 关于最小见证的数位和比值是否只取决于模九余数的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045328-DD5D-CornethLeastWitnessDigitSumRatiosModuloNine",
+  "review_scope": {
+    "boundary_cases": "The offset and positive search exclude index zero and candidate zero. The construction also covers index one, and the remainder-zero class includes positive multiples of nine. Equal indices and both orderings of congruent pairs are included.",
+    "correspondence": {
+      "conclusion": "For every such pair the least witnesses are required to have equal digit-sum ratios, expressed by multiplying across the positive denominators.",
+      "correspondence": "The manuscript and target use the exact same decimal digit-sum definition and least positive simultaneous witness conditions. Nonemptiness follows from the explicit decimal construction, so the sentinel convention never changes the positive-index question. The product equality is equivalent to the ratio equality.",
+      "definitions": "The decimal digit sum, positive simultaneous divisibility witness, and least positive witness reproduce the sequence definition, positive search program, and offset in OEIS A389000.",
+      "hypotheses": "The two indices must be positive natural numbers with equal remainders modulo nine. Both digit sums of each witness, including the sum of the square, must be divisible by its own index.",
+      "reviewer": "site-review-Y1emDluvmN_aXys2Fo87Iyioru40-kFv0zp1jWO9Ie0",
+      "scope": "All positive indices in all nine residue classes are covered. The first forty-three terms motivate the question. The separately posed Wu formula specifies the least witness in residue class five and is a different proposition.",
+      "source_statement": "The closing question in David A. Corneth’s September twenty-fifth comment asks whether the least-witness digit-sum ratio depends only on the index modulo nine and reports the observation for the first forty-three terms."
+    },
+    "dependencies": "The target imports Mathlib and uses its standard natural numbers, decimal digits, list sum, sets, least-element predicate, divisibility and remainder. The frozen proposition has no assumed upstream solution. The fixed Wu theorem only settles one residue class of the ratio question.",
+    "domains": "Indices, witness candidates and digit sums lie in the natural numbers. Witnesses and indices are explicitly positive. The original ratios can be interpreted over the rational numbers and equality is faithfully expressed by natural-number multiplication.",
+    "nonvacuity": "For every positive index the number consisting of that many nines is a witness, since its digit sum and that of its square are both nine times the index. Well-ordering then gives the unique least positive witness. Each remainder class has positive representatives.",
+    "preparer": "site-publication-aa2202818120b2187b76781db49b7c5dfa7f2b79",
+    "reviewer": "site-review-Y1emDluvmN_aXys2Fo87Iyioru40-kFv0zp1jWO9Ie0",
+    "source_sha256": "382af24a5be5ba169e6b26508f08eb25f3d0fe21d80d74b33d48f5cd6f7a22ee",
+    "target_digest": "e3a3078d835e7f8ca8ea44cc1353692c0b2db7859047b22d9293430a02448711"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David A. Corneth"
+    ],
+    "locator": "Closing question in David A. Corneth’s September 25, 2025 comment in the Comments section",
+    "path": "README.md",
+    "prior_credit": "Arjun Maneesh Agarwal authored the sequence entry on September 22, 2025. David A. Corneth posed the question and reported the observation for the first forty-three terms.",
+    "revision": "aa2202818120b2187b76781db49b7c5dfa7f2b79",
+    "sha256": "382af24a5be5ba169e6b26508f08eb25f3d0fe21d80d74b33d48f5cd6f7a22ee"
+  },
+  "source_digest": "382af24a5be5ba169e6b26508f08eb25f3d0fe21d80d74b33d48f5cd6f7a22ee",
+  "sources": {
+    "README.md": {
+      "sha256": "382af24a5be5ba169e6b26508f08eb25f3d0fe21d80d74b33d48f5cd6f7a22ee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let digitSum : ℕ → ℕ := fun k => (Nat.digits 10 k).sum\n  let witnesses : ℕ → Set ℕ := fun n =>\n    {k | 0 < k ∧ n ∣ digitSum k ∧ n ∣ digitSum (k ^ 2)}\n  ∀ m n : ℕ, 0 < m → 0 < n → m % 9 = n % 9 →\n    ∃ u v : ℕ,\n      IsLeast (witnesses m) u ∧ IsLeast (witnesses n) v ∧\n      digitSum u * n = digitSum v * m\n",
+    "state": "preparing",
+    "target_digest": "e3a3078d835e7f8ca8ea44cc1353692c0b2db7859047b22d9293430a02448711"
+  },
+  "target_id": "proposition"
+}
