@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045328-DD5D-CornethLeastWitnessDigitSumRatiosModuloNine",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the ratio $s(a(n))/n$ depend only on the residue of $n$ modulo $9$? For every pair of positive integers $m,n$ with $m\\equiv n\\pmod{9}$, does the following equality hold?\n\n$$\\frac{s(a(m))}{m}=\\frac{s(a(n))}{n}.$$\n\nCorneth reported that the property holds among the first 43 terms.",
+          "title": "Corneth’s question on least-witness digit-sum ratios modulo nine",
+          "value": "The question asks whether the digit sum of the least positive witness, divided by its index, is constant throughout each residue class modulo nine."
+        },
+        "zh": {
+          "statement": "比值 $s(a(n))/n$ 是否只取决于 $n$ 模 $9$ 的余数？对任意满足 $m\\equiv n\\pmod{9}$ 的正整数 $m,n$，下式是否成立？\n\n$$\\frac{s(a(m))}{m}=\\frac{s(a(n))}{n}.$$\n\nCorneth 报告说，数列前 43 项满足这一性质。",
+          "title": "Corneth 关于最小见证的数位和比值是否只取决于模九余数的问题",
+          "value": "这个问题询问，在模九的每个剩余类中，最小正见证的十进制数位和与下标之比是否恒定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David A. Corneth"
+        ],
+        "locator": "Closing question in David A. Corneth’s September 25, 2025 comment in the Comments section",
+        "path": "README.md",
+        "prior_credit": "Arjun Maneesh Agarwal authored the sequence entry on September 22, 2025. David A. Corneth posed the question and reported the observation for the first forty-three terms.",
+        "revision": "aa2202818120b2187b76781db49b7c5dfa7f2b79",
+        "sha256": "382af24a5be5ba169e6b26508f08eb25f3d0fe21d80d74b33d48f5cd6f7a22ee"
+      },
+      "state": "preparing",
+      "target_digest": "e3a3078d835e7f8ca8ea44cc1353692c0b2db7859047b22d9293430a02448711"
+    }
+  }
 }
